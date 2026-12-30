@@ -18,7 +18,7 @@ The reference is L-BFGS on `w` with the adjoint gradient. Upstream uses CVXPY on
 
 ## Workload distribution
 
-- **Size:** n is observation horizon.
+- **Size:** n is observation horizon. Each graded sample sums 12 independent problems of one family.
 - **Selection:** seed % 3 selects isolated, burst, or long.
 - **Randomized:** Stable transition/process/measurement matrices, initial state, Gaussian noise, and outlier magnitudes. Burst noise is concentrated in an interval; other families inject isolated impulses.
 - **Fixed structure:** State dimension is 3 for long and 2 otherwise; process dimension 2 for long and 1 otherwise; measurement dimension 2 for burst and 1 otherwise. Robust-loss constants tau=1.5 and M=0.8.

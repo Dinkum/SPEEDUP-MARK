@@ -18,7 +18,7 @@ The reference is SciPy Radau at relative `1e-8` and absolute `1e-10`. The grader
 
 ## Workload distribution
 
-- **Size:** n scales integration horizon (positive).
+- **Size:** n scales integration horizon (positive). Each graded sample sums 8 independent problems of one family.
 - **Selection:** seed % 3 selects transient, equilibrium, or rescaled.
 - **Randomized:** Every reaction rate independently scales by 0.85–1.15; transient also has a shared multiplier 0.8–1.2. Horizon scales by 0.85–1.15 around n, 40*n, or 5*n. Up to 0.03 initial mass moves between species one and three, preserving nonnegative concentrations and total mass.
 - **Fixed structure:** Family base reaction-rate ratios retain stiffness. Initial species-two concentration is zero except 1e-5 for equilibrium. Rates, horizons, and initial mixtures vary in every family.

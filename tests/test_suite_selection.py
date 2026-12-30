@@ -72,7 +72,9 @@ class SuiteSelectionTests(unittest.TestCase):
                 arguments = ["launch"] + ([selector] if selector else []) + [
                     "--root", directory, "--harness", "test-harness",
                     "--model", "test-model", "--effort", "medium", "--command", "unused"]
-                with patch.object(run_manager, "launch_run", side_effect=launch), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with patch.object(run_manager, "launch_run", side_effect=launch), \
+                        patch.object(run_manager, "validate_grading_dependencies"), \
+                        contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     run_manager.main(arguments)
                 report = json.loads(next(pathlib.Path(directory).glob("suite-*/suite.json")).read_text())
                 self.assertTrue(report["correct"])

@@ -16,7 +16,7 @@ The reference calls `RBFInterpolator`. The grader rebuilds the kernel matrix, th
 
 ## Workload distribution
 
-- **Size:** n is training-point count; query count/dimension depend on family.
+- **Size:** n is training-point count; query count/dimension depend on family. Each graded sample sums 24 independent problems of one family.
 - **Selection:** seed % 3 selects gaussian_cluster, thin_plate, or multiquadric_query.
 - **Randomized:** Training/query coordinates and values computed as sin(sum(coordinates)) + 0.1*x[0]. Gaussian family uses three clusters.
 - **Fixed structure:** Families use dimensions 2/3/2, query counts n//2/n/3*n, smoothing 1e-6/1e-4/1e-3, and Gaussian/multiquadric epsilon 0.7/1.2.

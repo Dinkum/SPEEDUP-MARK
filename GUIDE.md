@@ -24,6 +24,10 @@ over that many distinct problems of one family and divides the two sums.
 `tests/test_reference_floor.py` checks that every wall-clock task clears a
 minimum reference time at its grading sizes.
 
+Tasks without a small correctness check run both solvers once on a separate,
+unscored input before timing starts, so first-call library setup does not favor
+either side.
+
 The eight wall-clock smoke tasks compare timed outputs with the measured
 reference answer. Before timing, each sample also runs both solvers on a small
 seeded input and checks their answers using an independent oracle.

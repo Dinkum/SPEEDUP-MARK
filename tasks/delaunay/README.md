@@ -16,7 +16,7 @@ The reference is `scipy.spatial.Delaunay` (Qhull). On these integer families its
 
 ## Workload distribution
 
-- **Size:** n is distinct planar point count (minimum 3).
+- **Size:** n is distinct planar point count (minimum 3). Each graded sample sums 36 independent problems of one family.
 - **Selection:** seed % 3 selects clustered, nearly_collinear, or nearly_cocircular.
 - **Randomized:** Clustered: centers in [-200,200]^2 with lattice radius max(4,isqrt(n)//2+1). Nearly collinear: x gaps 96–320, y jitter -2..2, and two off-axis anchors with vertical magnitude 160–288. Nearly cocircular: radius 4000+10*n through 8000+10*n, one random angle in each angular stratum, and radial jitter -3..3. All point orders are shuffled.
 - **Fixed structure:** Every family preserves its geometric regime while changing geometry. An entirely collinear draw moves its final point one unit off the line to preserve a planar instance. Integer coordinates support exact predicate verification; these are not uniform samples of all legal point sets.

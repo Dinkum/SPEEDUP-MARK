@@ -77,23 +77,14 @@ def _hull(points):
     return chain(ordered)[:-1] + chain(reversed(ordered))[:-1]
 
 
-def _crosses(points, first, second):
-    """Proper intersection of edges without a shared vertex."""
-    if set(first) & set(second):
-        return False
-    a, b = (points[index] for index in first)
-    c, d = (points[index] for index in second)
-    return (_orient(a, b, c) * _orient(a, b, d) < 0
-            and _orient(c, d, a) * _orient(c, d, b) < 0)
-
-
 class DelaunayTask:
     name = "delaunay"
-    task_version = "2.1.0"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 128
     grading_cases = (128, 256)
     family_period = 3
+    timing_batch = 36
 
     def workload_family(self, n, random_seed=0):
         return _family(random_seed)
@@ -191,34 +182,39 @@ class DelaunayTask:
         convex = _hull(points)
         if len(convex) != len(set(convex)):
             return False  # All points collinear: no two-dimensional mesh exists.
-        expected_boundary = {tuple(sorted((a, b))) for a, b in
-                             zip(convex, convex[1:] + convex[:1])}
+        expected_directed = {(a, b) for a, b in zip(convex, convex[1:] + convex[:1])}
+        expected_boundary = {tuple(sorted(edge)) for edge in expected_directed}
         if boundary != expected_boundary or len(triangles) != 2 * count - 2 - len(convex):
             return False
-        # A planar oriented mesh must use each interior edge in opposite
-        # directions. This also rejects overlapping faces with a shared edge.
-        directed = set()
-        for tri in triangles:
-            for edge in zip(tri, tri[1:] + tri[:1]):
+        # Map each directed half-edge to its triangle's opposite vertex.
+        # Strictly positive CCW triangles whose unmatched half-edges match the
+        # CCW convex hull and whose total area equals the hull area partition
+        # the hull with zero overlaps or gaps; local empty-circumcircle on all
+        # interior edges is then equivalent to the global Delaunay condition.
+        directed = {}
+        twice_mesh_area = 0
+        for a, b, c in triangles:
+            twice_mesh_area += _orient(points[a], points[b], points[c])
+            for edge, opposite in (((a, b), c), ((b, c), a), ((c, a), b)):
                 if edge in directed:
                     return False
-                directed.add(edge)
-        if any((a, b) not in directed or (b, a) not in directed
-               for (a, b), used in counts.items() if used == 2):
+                directed[edge] = opposite
+        boundary_directed = {edge for edge in directed if (edge[1], edge[0]) not in directed}
+        if boundary_directed != expected_directed:
             return False
-        edges = list(counts)
-        if any(_crosses(points, edge, other)
-               for index, edge in enumerate(edges) for other in edges[index + 1:]):
+        twice_hull_area = sum(
+            _orient(points[convex[0]], points[a], points[b])
+            for a, b in zip(convex[1:], convex[2:])
+        )
+        if twice_mesh_area != twice_hull_area:
             return False
         used = {vertex for tri in triangles for vertex in tri}
         if used != set(range(count)):
             return False
-        for tri in triangles:
-            a, b, c = (points[vertex] for vertex in tri)
-            for index, point in enumerate(points):
-                if index in tri:
-                    continue
-                if _incircle(a, b, c, point) > 0:
+        for (u, v), w in directed.items():
+            if u < v and (v, u) in directed:
+                opposite = directed[(v, u)]
+                if _incircle(points[u], points[v], points[w], points[opposite]) > 0:
                     return False
         return True
 

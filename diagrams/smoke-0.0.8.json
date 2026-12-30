@@ -1,0 +1,333 @@
+{
+  "benchmark": {
+    "name": "SPEEDUP-MARK",
+    "version": "0.0.8",
+    "suite": "Smoke",
+    "preview": false
+  },
+  "models": [
+    {
+      "key": "codex-gpt-6-luna-high",
+      "name": "6 Luna High",
+      "short_name": "6 Luna",
+      "harness": "Codex CLI 0.177.4",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "color": "#ea6a1f",
+      "passed": 10,
+      "total": 10,
+      "geometric_mean_speedup": 6.665502839792388,
+      "total_agent_seconds": 2227.3533334732056
+    },
+    {
+      "key": "codex-gpt-6.2-sol-high",
+      "name": "6.2 Sol High",
+      "short_name": "6.2 Sol",
+      "harness": "Codex CLI 0.177.4",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "color": "#0891b2",
+      "passed": 10,
+      "total": 10,
+      "geometric_mean_speedup": 34.08932966535104,
+      "total_agent_seconds": 11522.150041103363
+    },
+    {
+      "key": "codex-gpt-6.3-astra-high",
+      "name": "6.3 Astra High",
+      "short_name": "6.3 Astra",
+      "harness": "Codex CLI 0.177.4",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "color": "#be123c",
+      "passed": 10,
+      "total": 10,
+      "geometric_mean_speedup": 51.71706755241335,
+      "total_agent_seconds": 7873.35498380661
+    },
+    {
+      "key": "hermes-deepseek-4.1-flash-1017-high",
+      "name": "DeepSeek 4.1 Flash (1214) High",
+      "short_name": "DS 1214",
+      "harness": "Hermes 1.0.4",
+      "model": "deepseek-v4.1-flash",
+      "effort": "high",
+      "color": "#2563eb",
+      "passed": 10,
+      "total": 10,
+      "geometric_mean_speedup": 18.833567167268544,
+      "total_agent_seconds": 19137.385531902313
+    },
+    {
+      "key": "hermes-deepseek-4.1-flash-1017-openrouter-high",
+      "name": "DeepSeek 4.1 Flash (1017) High",
+      "short_name": "DS 1017",
+      "harness": "Hermes 1.0.4",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "effort": "high",
+      "color": "#64748b",
+      "passed": 9,
+      "total": 10,
+      "geometric_mean_speedup": 15.62852501622469,
+      "total_agent_seconds": 19437.446387529373
+    },
+    {
+      "key": "agy-gemini-4-neon-high",
+      "name": "Gemini 4 Neon High",
+      "short_name": "Neon 4",
+      "harness": "Antigravity 1.5.30",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "color": "#059669",
+      "passed": 9,
+      "total": 10,
+      "geometric_mean_speedup": 21.368166020335785,
+      "total_agent_seconds": 40329.25023460388
+    },
+    {
+      "key": "claude-opus-5-5-high",
+      "name": "Opus 5.5 High",
+      "short_name": "Opus 5.5",
+      "harness": "Claude Code 2.1.345",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "color": "#7c3aed",
+      "passed": 10,
+      "total": 10,
+      "geometric_mean_speedup": 22.5906940742303,
+      "total_agent_seconds": 17599.93501162529
+    }
+  ],
+  "tasks": [
+    {
+      "id": "incremental_spreadsheet_recalculation",
+      "name": "Incremental spreadsheet recalculation",
+      "version": "2.2.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 160.28572274553463,
+        "codex-gpt-6.2-sol-high": 335.44256110165423,
+        "codex-gpt-6.3-astra-high": 419.18746912082116,
+        "hermes-deepseek-4.1-flash-1017-high": 253.9530066398125,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 268.3451721197862,
+        "agy-gemini-4-neon-high": 262.3617836414233,
+        "claude-opus-5-5-high": 258.3730350731431
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "live_fleet_dispatch",
+      "name": "Live fleet dispatch",
+      "version": "2.2.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 1.6562588828977043,
+        "codex-gpt-6.2-sol-high": 17.338097061406714,
+        "codex-gpt-6.3-astra-high": 26.80461253262137,
+        "hermes-deepseek-4.1-flash-1017-high": 8.422220648118119,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 4.284268102564674,
+        "agy-gemini-4-neon-high": 15.359834573117526,
+        "claude-opus-5-5-high": 13.518752250977485
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "incremental_multiway_join",
+      "name": "Incremental multiway join",
+      "version": "2.2.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 1.5872979287400129,
+        "codex-gpt-6.2-sol-high": 16.216651021350412,
+        "codex-gpt-6.3-astra-high": 34.74043596899245,
+        "hermes-deepseek-4.1-flash-1017-high": 10.860637818829174,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 16.123762391856733,
+        "agy-gemini-4-neon-high": 17.64011754296958,
+        "claude-opus-5-5-high": 12.586958035981763
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "ranked_bpe_tokenization",
+      "name": "Ranked BPE tokenization",
+      "version": "2.3.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 216.12191983605518,
+        "codex-gpt-6.2-sol-high": 433.6299083009216,
+        "codex-gpt-6.3-astra-high": 605.3684659219447,
+        "hermes-deepseek-4.1-flash-1017-high": 214.73252989799616,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 294.78339327838347,
+        "agy-gemini-4-neon-high": 505.2257650686153,
+        "claude-opus-5-5-high": 314.58543206731224
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "dynamic_exact_ray_queries",
+      "name": "Dynamic exact ray queries",
+      "version": "2.2.1",
+      "scores": {
+        "codex-gpt-6-luna-high": 6.94409520200577,
+        "codex-gpt-6.2-sol-high": 136.31082964729424,
+        "codex-gpt-6.3-astra-high": 372.06920734520173,
+        "hermes-deepseek-4.1-flash-1017-high": 45.15484045231493,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 21.7049815384333,
+        "agy-gemini-4-neon-high": 34.60251439203751,
+        "claude-opus-5-5-high": 17.929894819292265
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "dynamic_document_search",
+      "name": "Dynamic document search",
+      "version": "2.3.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 5.122332920424238,
+        "codex-gpt-6.2-sol-high": 13.0766861520761,
+        "codex-gpt-6.3-astra-high": 17.23148706567324,
+        "hermes-deepseek-4.1-flash-1017-high": 5.86788800430027,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 6.376634508953128,
+        "agy-gemini-4-neon-high": 8.791938200354123,
+        "claude-opus-5-5-high": 10.328992771048192
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "dynamic_shortest_paths",
+      "name": "Dynamic shortest paths",
+      "version": "2.3.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 2.1905725462566243,
+        "codex-gpt-6.2-sol-high": 18.70136871133806,
+        "codex-gpt-6.3-astra-high": 22.223184758562315,
+        "hermes-deepseek-4.1-flash-1017-high": 4.597334971052463,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 7.435597396520959,
+        "agy-gemini-4-neon-high": 12.248555487163483,
+        "claude-opus-5-5-high": 13.564327341585948
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "adaptive_query_engine",
+      "name": "Adaptive query engine",
+      "version": "2.1.2",
+      "scores": {
+        "codex-gpt-6-luna-high": 1.4080858178571105,
+        "codex-gpt-6.2-sol-high": 9.931634440035337,
+        "codex-gpt-6.3-astra-high": 20.969818467007894,
+        "hermes-deepseek-4.1-flash-1017-high": 7.824506310511849,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 6.217226376983078,
+        "agy-gemini-4-neon-high": 5.84705904748027,
+        "claude-opus-5-5-high": 7.275762058378358
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "layout_aware_pipeline_compiler",
+      "name": "Layout aware pipeline compiler",
+      "version": "3.1.1",
+      "scores": {
+        "codex-gpt-6-luna-high": 1.115546614152986,
+        "codex-gpt-6.2-sol-high": 5.940232345810032,
+        "codex-gpt-6.3-astra-high": 7.53840986846447,
+        "hermes-deepseek-4.1-flash-1017-high": 4.799198437509303,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": null,
+        "agy-gemini-4-neon-high": null,
+        "claude-opus-5-5-high": 5.504011712345339
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": false,
+        "agy-gemini-4-neon-high": false,
+        "claude-opus-5-5-high": true
+      }
+    },
+    {
+      "id": "simd_traversal_kernel",
+      "name": "SIMD traversal kernel",
+      "version": "2.1.0",
+      "scores": {
+        "codex-gpt-6-luna-high": 15.530695189080722,
+        "codex-gpt-6.2-sol-high": 26.348688670683337,
+        "codex-gpt-6.3-astra-high": 25.718097029489986,
+        "hermes-deepseek-4.1-flash-1017-high": 24.607912685699468,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": 24.864320726022576,
+        "agy-gemini-4-neon-high": 25.362016258436803,
+        "claude-opus-5-5-high": 24.880593831492682
+      },
+      "passed": {
+        "codex-gpt-6-luna-high": true,
+        "codex-gpt-6.2-sol-high": true,
+        "codex-gpt-6.3-astra-high": true,
+        "hermes-deepseek-4.1-flash-1017-high": true,
+        "hermes-deepseek-4.1-flash-1017-openrouter-high": true,
+        "agy-gemini-4-neon-high": true,
+        "claude-opus-5-5-high": true
+      }
+    }
+  ]
+}

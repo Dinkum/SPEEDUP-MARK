@@ -18,7 +18,7 @@ The reference is SciPy's HiGHS linear solver on the transportation equalities. U
 
 ## Workload distribution
 
-- **Size:** n is source-support size; destination size depends on family.
+- **Size:** n is source-support size; destination size depends on family. Each graded sample sums 5 independent problems of one family.
 - **Selection:** seed % 3 selects unequal, sparse, or tied.
 - **Randomized:** Unequal uses random masses, max(2,2*n//3) destinations, and costs up to 10; sparse has zero-mass prefixes and random costs up to 8; tied has uniform masses and integer costs 0–3.
 - **Fixed structure:** Mass vectors are normalized. Support-size ratios and zero-mass construction are family-specific.

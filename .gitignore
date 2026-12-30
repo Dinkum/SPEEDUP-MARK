@@ -13,3 +13,31 @@ runs/
 # Editable submissions are generated inside ignored run workspaces.
 /tasks/*/candidate.py
 /examples/*/candidate.py
+
+# Credentials and local environment settings.
+.env
+.env.*
+*.pem
+*.key
+/.cloudflare/
+
+# Local agent instructions and settings.
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/.claude/
+/.codex/
+
+# Virtual environments, editors, and operating system files.
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Release archives, attached to GitHub releases instead.
+*.zip
+*.zip.sha256
+
+# Superseded comparison chart.
+/diagrams/smoke-codex-luna-hermes-deepseek-high-20261001.*

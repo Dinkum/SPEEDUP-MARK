@@ -21,7 +21,7 @@ The reference is SciPy `solve_ivp` with BDF at relative `1e-6` and absolute `1e-
 
 ## Workload distribution
 
-- **Size:** n is interior grid-point count (minimum 8).
+- **Size:** n is interior grid-point count (minimum 8). Each graded sample sums 3 independent problems of one family.
 - **Selection:** seed % 3 selects smooth, steep, or two_wave.
 - **Randomized:** Independent uniform perturbations in [-0.01,0.01) added to the family's initial profile.
 - **Fixed structure:** Grid spans (-1,1); viscosity/final-time pairs are (0.08,0.25), (0.01,0.12), (0.04,0.2). Base sine/Gaussian profiles are fixed.

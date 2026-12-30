@@ -18,7 +18,7 @@ The reference is FISTA with the group soft-threshold. It stops at the same stati
 
 ## Workload distribution
 
-- **Size:** n is sample count and approximately feature count (minimum 8).
+- **Size:** n is sample count and approximately feature count (minimum 8). Each graded sample sums 18 independent problems of one family.
 - **Selection:** seed % 3 selects balanced, correlated, or strong_penalty.
 - **Randomized:** Gaussian features and active-group coefficients, with Bernoulli labels from logistic probabilities. Correlated features add 0.05 Gaussian noise to another group.
 - **Fixed structure:** Four groups for balanced, six otherwise; penalties 0.4, 0.3, 2.5 respectively. The first two labels force both classes to occur.

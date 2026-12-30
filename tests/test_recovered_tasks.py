@@ -76,6 +76,21 @@ class RecoveredTaskTests(unittest.TestCase):
         }
         self.assertFalse(benchmark.is_solution(problem, overlapping))
 
+        # Pruned verifier must match exhaustive machine-order enumeration.
+        spec = benchmark.is_solution.__globals__
+        for n in (3, 4):
+            case = benchmark.generate_problem(n, 7)
+            durations, _, _, machine_ops, job_edges = spec["_operation_data"](case)
+            orders = [tuple(itertools.permutations(ops)) for ops in machine_ops]
+            exhaustive = min(
+                makespan for choice in itertools.product(*orders)
+                if (makespan := spec["_relaxation_makespan"](
+                    durations, list(job_edges) + [e for o in choice for e in zip(o, o[1:])]
+                )) is not None
+            )
+            self.assertFalse(spec["_has_strictly_better_schedule"](case, exhaustive))
+            self.assertTrue(spec["_has_strictly_better_schedule"](case, exhaustive + 1))
+
     def test_declared_grading_cases_pass_their_verifiers(self):
         for slug in ("multi_dim_knapsack", "asymmetric_tsp", "pagerank", "job_shop_scheduling"):
             benchmark = task(slug)

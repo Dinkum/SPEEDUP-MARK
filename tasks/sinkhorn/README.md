@@ -16,7 +16,7 @@ The reference is stabilized log-domain Sinkhorn. Upstream calls `ot.sinkhorn` an
 
 ## Workload distribution
 
-- **Size:** n is source-support size; destinations number n or max(2,n//2). Managed cases use 128 and 384.
+- **Size:** n is source-support size; destinations number n or max(2,n//2). Managed cases use 128 and 384; each graded sample sums 4 independent problems of one family.
 - **Selection:** seed % 3 selects weak_reg, strong_reg, or uneven.
 - **Randomized:** Random 2D support coordinates and normalized masses (uniform in weak_reg, random in strong_reg, fourth powers of random draws in uneven).
 - **Fixed structure:** Regularization is 0.02/1/0.05; cost scales 1/8/3; target accuracy is 1e-5.

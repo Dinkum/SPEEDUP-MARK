@@ -29,7 +29,7 @@ from .harness import TASK_ROOT, discover_tasks, load_task, resolve_seed
 from .revision import task_revision
 from .suites import selected_tasks
 from .task import covering_samples, declared_task_version, grading_cases, read_task_metadata, timing_batch
-from .dependencies import grading_command
+from .dependencies import GradingEnvironmentError, grading_command, validate_grading_dependencies
 
 
 ROOT = TASK_ROOT.parent
@@ -193,6 +193,7 @@ def create_run(task, *, harness=None, model=None, effort=None, runtime_notes=Non
     source = TASK_ROOT / task
     if source not in discover_tasks():
         raise ValueError(f"{task}: select an implemented task name")
+    validate_grading_dependencies([source])
     task_definition = load_task(source, with_candidate=False)
     task_version = declared_task_version(task_definition)
     run_root = pathlib.Path(root or ROOT / "runs").resolve()
@@ -696,6 +697,7 @@ def main(argv=None):
                 if not args.command:
                     raise ValueError("run launch requires an agent command after --command")
                 tasks = selected_tasks(args.task, tuple(path.name for path in discover_tasks()))
+                validate_grading_dependencies([TASK_ROOT / name for name in tasks])
                 task_versions = _task_versions(tasks)
                 task_revisions = _task_revisions(tasks)
                 suite_root = pathlib.Path(args.root or ROOT / "runs").resolve() / f"suite-{uuid.uuid4().hex[:12]}"
@@ -740,5 +742,5 @@ def main(argv=None):
                     _print_suite(report)
             else:
                 print(json.dumps(report_run(args.run), indent=2, allow_nan=False))
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, GradingEnvironmentError) as exc:
         parser.exit(2, f"Run error: {exc}\n")

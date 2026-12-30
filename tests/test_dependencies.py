@@ -12,7 +12,8 @@ import unittest
 from unittest.mock import patch
 
 from speedupmark.dependencies import (DependencyViolation, GradingEnvironmentError,
-                                     declared_dependencies, grading_command)
+                                     declared_dependencies, grading_command,
+                                     validate_grading_dependencies)
 from speedupmark.harness import _run_isolated
 from speedupmark.task import load_candidate
 
@@ -142,3 +143,39 @@ class DependencyTests(unittest.TestCase):
         with patch.dict(os.environ, PYTHONPATH=str(self.path)):
             with self.assertRaises(DependencyViolation):
                 _run_isolated(self.path, 1, 0, 1, 10)
+
+    def test_preflight_validation_reports_all_missing_packages_and_ignores_pythonpath(self):
+        task_a = self.path / 'task_a'
+        task_b = self.path / 'task_b'
+        task_a.mkdir()
+        task_b.mkdir()
+        (task_a / 'task_spec.py').write_text('ALLOWED_EXTERNAL_IMPORTS = ("missing_pkg_one", "missing_pkg_two")\n')
+        (task_b / 'task_spec.py').write_text('ALLOWED_EXTERNAL_IMPORTS = ("missing_pkg_two",)\n')
+        # Even if a fake module exists on PYTHONPATH, isolated -I probing must ignore it.
+        (self.path / 'missing_pkg_one.py').write_text('x = 1\n')
+        with patch.dict(os.environ, PYTHONPATH=str(self.path)):
+            with self.assertRaises(GradingEnvironmentError) as raised:
+                validate_grading_dependencies([task_a, task_b])
+        message = str(raised.exception)
+        self.assertIn('missing_pkg_one: task_a', message)
+        self.assertIn('missing_pkg_two: task_a, task_b', message)
+
+    def test_run_launch_fails_before_launching_any_agent_when_dependencies_missing(self):
+        import contextlib, io
+        with tempfile.TemporaryDirectory() as runs_dir:
+            marker = pathlib.Path(runs_dir) / 'agent_ran'
+            agent = [sys.executable, '-c', f'import pathlib; pathlib.Path({str(marker)!r}).write_text("ran")']
+            # Force preflight failure even in numerical environments by probing a fake missing package.
+            err = io.StringIO()
+            with patch('speedupmark.dependencies.declared_dependencies',
+                       side_effect=lambda spec: ('nonexistent_preflight_pkg',) if spec.parent.name == 'delaunay' else ()), \
+                    contextlib.redirect_stderr(err):
+                from speedupmark.run_manager import main as run_main
+                with self.assertRaises(SystemExit) as exited:
+                    run_main(['launch', 'all', '--harness', 'test', '--model', 'm', '--effort', 'e',
+                              '--root', runs_dir, '--command', *agent])
+            self.assertEqual(exited.exception.code, 2)
+            self.assertIn('nonexistent_preflight_pkg: delaunay', err.getvalue())
+            self.assertFalse(marker.exists(), 'no agent should launch when preflight fails')
+            self.assertEqual(list(pathlib.Path(runs_dir).iterdir()), [],
+                             'no suite directory should be created when preflight fails')

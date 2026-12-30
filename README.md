@@ -14,9 +14,15 @@ Speedup is reference cost divided by candidate cost: **2.000x means twice as fas
 - **Extended**: 25 tasks.
 - **All**: 53 tasks.
 
-![GPT-6 Luna medium with Hermes: verified speedup over time on the layout aware pipeline compiler](diagrams/luna-hermes-progress.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/smoke-0.0.8-progress-dark.svg">
+  <img alt="Geometric mean speedup across 10 smoke tasks for seven models, by time spent on each task" src="diagrams/smoke-0.0.8-progress-light.svg">
+</picture>
 
-![Smoke suite comparison](diagrams/smoke-codex-luna-hermes-deepseek-high-20261002.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/smoke-0.0.8-scores-dark.svg">
+  <img alt="Speedup over the reference for seven models on each of the 10 smoke tasks" src="diagrams/smoke-0.0.8-scores-light.svg">
+</picture>
 
 ## Prerequisites
 

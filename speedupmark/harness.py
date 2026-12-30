@@ -147,12 +147,51 @@ def _check_grading_functions(task, expected):
             raise ValueError(f"{task.name}: grading function changed: {name}")
 
 
+_IMMUTABLE_TYPES = frozenset((type(None), bool, int, float, str, bytes))
+
+
+def _copy_problem(value):
+    """Fast detached copy for plain acyclic data, falling back to deepcopy."""
+    def clone(item):
+        kind = type(item)
+        if kind in _IMMUTABLE_TYPES:
+            return item
+        if kind is list:
+            if not item:
+                return []
+            if type(item[0]) in _IMMUTABLE_TYPES:
+                for entry in item:
+                    if type(entry) not in _IMMUTABLE_TYPES:
+                        return [clone(sub) for sub in item]
+                return item.copy()
+            return [clone(sub) for sub in item]
+        if kind is tuple:
+            if not item:
+                return item
+            if type(item[0]) in _IMMUTABLE_TYPES:
+                for entry in item:
+                    if type(entry) not in _IMMUTABLE_TYPES:
+                        return tuple(clone(sub) for sub in item)
+                return item
+            return tuple(clone(sub) for sub in item)
+        if kind is dict:
+            return {clone(k): clone(v) for k, v in item.items()}
+        if kind is bytearray:
+            return bytearray(item)
+        return copy.deepcopy(item)
+
+    try:
+        return clone(value)
+    except RecursionError:
+        return copy.deepcopy(value)
+
+
 def _check_small_problem(task, problem, seed, solvers, grading_functions, uses_reference_output):
     answers, correct = {}, {}
     for role, solve in solvers.items():
         _check_grading_functions(task, grading_functions)
         try:
-            answers[role] = freeze_output(solve(copy.deepcopy(problem)))
+            answers[role] = freeze_output(solve(_copy_problem(problem)))
         except (DependencyViolation, GradingEnvironmentError):
             raise
         except Exception as exc:
@@ -160,10 +199,31 @@ def _check_small_problem(task, problem, seed, solvers, grading_functions, uses_r
                 f"{task.name}: {role} failed the untimed correctness check (seed {seed}): {exc}"
             ) from exc
         _check_grading_functions(task, grading_functions)
-        expected = ({"reference_output": copy.deepcopy(answers["reference"])}
+        expected = ({"reference_output": _copy_problem(answers["reference"])}
                     if role == "candidate" and uses_reference_output else {})
-        correct[role] = task.is_solution(copy.deepcopy(problem), answers[role], **expected)
+        correct[role] = task.is_solution(_copy_problem(problem), answers[role], **expected)
     return correct
+
+
+def _pair_order(index: int, member: int) -> tuple[str, str]:
+    return (("reference", "candidate")
+            if (index + member) % 2 == 0
+            else ("candidate", "reference"))
+
+
+def _warmup_solvers(task, problem, timed_solvers, import_scopes, grading_functions):
+    """Run both solvers once on a separate, unscored input before timing starts."""
+    inputs = {role: _copy_problem(problem) for role in timed_solvers}
+    for role, solve in timed_solvers.items():
+        _check_grading_functions(task, grading_functions)
+        with import_scopes[role]:
+            output = solve(inputs[role])
+            try:
+                freeze_output(output)
+            except ValueError as exc:
+                raise ValueError(f"{task.name}: {role} output: {exc}") from None
+        del output
+        _check_grading_functions(task, grading_functions)
 
 
 def run_task(
@@ -215,6 +275,13 @@ def run_task(
         timed_solvers["candidate"] = candidate.solve
         import_scopes["candidate"] = candidate.imports
 
+    if not (evaluate or evaluate_pair) and correctness_problem is None:
+        # Warm both solvers once on a separate, unscored seed outside all timed
+        # sample seeds [seed, seed + samples * batch - 1] so first-call library
+        # and interpreter setup does not bias whichever solver runs first.
+        warmup_problem = task.generate_problem(problem_size, seed + samples * batch)
+        _warmup_solvers(task, warmup_problem, timed_solvers, import_scopes, grading_functions)
+
     for index in range(samples):
         case_seed = seed + index
         # The small check also warms both solvers on input separate from timing.
@@ -227,15 +294,11 @@ def run_task(
         problems = [task.generate_problem(problem_size, case_seed + member * samples)
                     for member in range(batch)]
         # Copy both before either solver runs: mutation cannot affect its peer.
-        batch_inputs = [{role: copy.deepcopy(item) for role in solvers} for item in problems]
+        batch_inputs = [{role: _copy_problem(item) for role in solvers} for item in problems]
         batch_outputs = [{} for _ in problems]
         scores = dict.fromkeys(solvers, 0.0)
         for member, inputs in enumerate(batch_inputs):
-            order = (
-                ("reference", "candidate")
-                if (index + member) % 2 == 0
-                else ("candidate", "reference")
-            )
+            order = _pair_order(index, member)
             for role in order:
                 _check_grading_functions(task, grading_functions)
                 solve = timed_solvers[role]
@@ -281,7 +344,7 @@ def run_task(
                 if verification_record is not None:
                     verification_record(verification)
 
-            paired = evaluate_pair(copy.deepcopy(problem), outputs,
+            paired = evaluate_pair(_copy_problem(problem), outputs,
                                    replay=replay["context"] if replay is not None else None,
                                    record=record)
             if type(paired) is not dict or set(paired) != {"reference", "candidate"}:
@@ -292,7 +355,7 @@ def run_task(
         for role in ("reference", "candidate"):
             if evaluate or paired is not None:
                 evaluation = (paired[role] if paired is not None else
-                              evaluate(copy.deepcopy(problem), outputs[role]))
+                              evaluate(_copy_problem(problem), outputs[role]))
                 if not isinstance(evaluation, SolutionEvaluation):
                     raise TypeError("evaluate_solution must return SolutionEvaluation")
                 scores[role] = evaluation.score
@@ -302,8 +365,8 @@ def run_task(
                 # timing, instead of supplying another solution algorithm.
                 correctness[role] = all(
                     task.is_solution(
-                        copy.deepcopy(item), answers[role],
-                        **({"reference_output": copy.deepcopy(answers["reference"])}
+                        _copy_problem(item), answers[role],
+                        **({"reference_output": _copy_problem(answers["reference"])}
                            if uses_reference_output else {}))
                     for item, answers in zip(problems, batch_outputs)
                 )

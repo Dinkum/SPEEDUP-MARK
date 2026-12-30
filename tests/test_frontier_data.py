@@ -188,6 +188,47 @@ class DynamicShortestPathsTests(unittest.TestCase):
             self.assertFalse(self.task.is_solution(problem, answer))
         self.assertTrue(self.task.is_solution({"scenarios": ()}, ()))
 
+    def test_generated_streams_insert_new_edges_shortcuts_and_bridges(self):
+        import tasks.dynamic_shortest_paths.reference as reference
+
+        def solve_static_topology(problem):
+            results = []
+            for scenario in problem["scenarios"]:
+                adjacency = [{} for _ in range(scenario["node_count"])]
+                initial = set()
+                for source, target, weight in scenario["edges"]:
+                    adjacency[source][target] = weight
+                    initial.add((source, target))
+                answers = []
+                for op in scenario["operations"]:
+                    kind, source, target, *value = op
+                    if kind == "set":
+                        if (source, target) in initial:
+                            adjacency[source][target] = value[0]
+                    elif kind == "delete":
+                        adjacency[source].pop(target, None)
+                    else:
+                        answers.append(reference._distance(adjacency, source, target))
+                results.append(tuple(answers))
+            return tuple(results)
+
+        for seed in range(4):
+            problem = self.task.generate_problem(24, seed)
+            good = self.task.solve(problem)
+            static = solve_static_topology(problem)
+            self.assertTrue(self.task.is_solution(problem, good))
+            for scenario, expected_answers, static_answers in zip(problem["scenarios"], good, static):
+                initial = {(u, v) for u, v, _ in scenario["edges"]}
+                self.assertTrue(any(op[0] == "set" and (op[1], op[2]) not in initial
+                                    for op in scenario["operations"]))
+                # Every family must have queries whose answers depend on new edges.
+                self.assertNotEqual(static_answers, expected_answers)
+            # Bottleneck must hit unreachable (None) and reconnect via a new bridge.
+            bottleneck_answers = good[2]
+            self.assertIn(None, bottleneck_answers)
+            self.assertTrue(any(a is None and isinstance(b, int)
+                                for a, b in zip(bottleneck_answers, bottleneck_answers[1:])))
+
 
 class FrontierDataGeneratorTests(unittest.TestCase):
     def test_every_size_contains_every_family_and_is_seeded(self):

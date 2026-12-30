@@ -46,18 +46,6 @@ def _powers(dimension, degree):
     return powers
 
 
-def _kernel(distance, name):
-    if name == "linear":
-        return -distance
-    if name == "thin_plate_spline":
-        return 0.0 if distance == 0 else distance * distance * math.log(distance)
-    if name == "gaussian":
-        return math.exp(-distance * distance)
-    if name == "multiquadric":
-        return -math.sqrt(distance * distance + 1)
-    raise ValueError(name)
-
-
 def _predict(train, values, queries, config):
     numpy = _need()[0]
     train = numpy.asarray(train, dtype=float)
@@ -76,7 +64,16 @@ def _predict(train, values, queries, config):
     def kernel_matrix(left, right):
         delta = epsilon * (left[:, None, :] - right[None, :, :])
         distance = numpy.linalg.norm(delta, axis=2)
-        return numpy.vectorize(_kernel)(distance, kernel)
+        if kernel == "linear":
+            return -distance
+        if kernel == "thin_plate_spline":
+            safe = numpy.where(distance == 0, 1.0, distance)
+            return numpy.where(distance == 0, 0.0, distance * distance * numpy.log(safe))
+        if kernel == "gaussian":
+            return numpy.exp(-(distance * distance))
+        if kernel == "multiquadric":
+            return -numpy.sqrt(distance * distance + 1.0)
+        raise ValueError(kernel)
 
     system = numpy.zeros((samples + monomials, samples + monomials))
     system[:samples, :samples] = kernel_matrix(train, train)
@@ -97,11 +94,12 @@ def _predict(train, values, queries, config):
 
 class RBFInterpolation:
     name = "rbf_interpolation"
-    task_version = "2.1.0"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 250
     grading_cases = (250, 500)
     family_period = 3
+    timing_batch = 24
 
     def workload_family(self, n, random_seed=0):
         return _family(random_seed)

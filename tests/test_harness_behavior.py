@@ -178,9 +178,10 @@ class MeasurementTests(unittest.TestCase):
                     result = run_task(path, n=12, seed=123, samples=3)
                 self.assertTrue(result.correct)
                 self.assertEqual(result.metric_unit, "ms")
-                # Three requested samples round up to the task's family period.
+                # Three requested samples round up to the task's family period,
+                # plus one unscored warmup call before timing starts.
                 samples = covering_samples(benchmark, 3)
-                self.assertEqual(reference.call_count, samples)
+                self.assertEqual(reference.call_count, samples + 1)
                 self.assertEqual([sample.seed for sample in result.samples],
                                  list(range(123, 123 + samples)))
 
@@ -264,9 +265,14 @@ class MeasurementTests(unittest.TestCase):
                 patch("speedupmark.harness.freeze_output", side_effect=freeze), \
                 patch("speedupmark.harness._check_grading_functions", side_effect=check):
             result = run_task(path, samples=1)
-        self.assertEqual(events, ["guard", "clock", "freeze", "clock", "guard",
-                                  "guard", "enter imports", "clock", "freeze",
-                                  "clock", "exit imports", "guard"])
+        self.assertEqual(events, [
+            # Unscored warmup runs both solvers under full guards before any clock starts.
+            "guard", "freeze", "guard",
+            "guard", "enter imports", "freeze", "exit imports", "guard",
+            # Timed measurement.
+            "guard", "clock", "freeze", "clock", "guard",
+            "guard", "enter imports", "clock", "freeze", "clock", "exit imports", "guard",
+        ])
         self.assertEqual(result.reference_score, 2)
         self.assertEqual(result.candidate_score, 2)
         self.assertTrue(result.correct)
@@ -526,6 +532,90 @@ class MeasurementTests(unittest.TestCase):
         self.assertIsNone(report["geomean_speedup"])
         self.assertEqual(report["results"][0]["task_version"], "1.0.0")
         self.assertEqual(report["results"][0]["speedup"], 0)
+
+    def test_warmup_uses_separate_seed_and_eliminates_cold_start_order_bias(self):
+        from speedupmark.harness import _pair_order
+
+        path = self.task('''
+            class Task:
+                name = "cold_start"
+                task_version = "1.0.0"
+                def __init__(self):
+                    self.seen = []
+                    self.initialized = False
+                    self.clock = 0
+                def generate_problem(self, n, random_seed): return random_seed
+                def _work(self, problem):
+                    self.seen.append(problem)
+                    # Simulate heavy one-time library initialization on first call.
+                    if not self.initialized:
+                        self.initialized = True
+                        self.clock += 50_000_000
+                    self.clock += 10_000_000
+                    return problem
+                def solve(self, problem): return self._work(problem)
+                def candidate_solve(self, problem): return self._work(problem)
+                def is_solution(self, problem, proposed): return proposed == problem
+            TASK = Task()
+        ''')
+        for flip in (False, True):
+            with self.subTest(candidate_first=flip):
+                task = load_task(path)
+                order_fn = (lambda i, m: tuple(reversed(_pair_order(i, m)))) if flip else _pair_order
+                with patch("speedupmark.harness.load_task", return_value=task), \
+                        patch("speedupmark.harness._pair_order", side_effect=order_fn), \
+                        patch("speedupmark.harness.time.perf_counter_ns", side_effect=lambda: task.clock):
+                    result = run_task(path, seed=10, samples=3)
+                self.assertTrue(result.correct)
+                # Warmup seed (10 + 3 * 1 = 13) runs before all timed seeds (10, 11, 12).
+                self.assertEqual(task.seen[:2], [13, 13])
+                self.assertEqual(set(task.seen[2:]), {10, 11, 12})
+                self.assertAlmostEqual(result.speedup, 1.0, places=6)
+
+    def test_fast_problem_copier_detaches_containers_and_handles_cycles(self):
+        from speedupmark.harness import _copy_problem
+
+        original = {
+            "code": [[1, 2, 3, 4], [5, 6, 7, 8]],
+            "regs": [0, 1],
+            "pairs": ((1, 2), (3, [4, 5])),
+            "buf": bytearray(b"abc"),
+        }
+        copied = _copy_problem(original)
+        self.assertEqual(copied, original)
+        copied["code"][0][0] = 99
+        copied["regs"].append(2)
+        copied["pairs"][1][1].append(6)
+        copied["buf"][0] = ord("z")
+        self.assertEqual(original["code"][0][0], 1)
+        self.assertEqual(original["regs"], [0, 1])
+        self.assertEqual(original["pairs"][1][1], [4, 5])
+        self.assertEqual(original["buf"], bytearray(b"abc"))
+
+        cyclic = []
+        cyclic.append(cyclic)
+        copied_cycle = _copy_problem(cyclic)
+        self.assertIsNot(copied_cycle, cyclic)
+        self.assertIs(copied_cycle[0], copied_cycle)
+
+    def test_rocket_landing_identical_solvers_calibrate_under_both_orders(self):
+        import importlib.util
+        if not all(importlib.util.find_spec(m) for m in ("numpy", "cvxpy", "clarabel")):
+            self.skipTest("requires pinned numerical dependencies")
+        from speedupmark.harness import _pair_order
+
+        path = self.submission(ROOT / "tasks/rocket_landing_optimization")
+        ratios = []
+        for flip in (False, True):
+            order_fn = (lambda i, m: tuple(reversed(_pair_order(i, m)))) if flip else _pair_order
+            with patch("speedupmark.harness._pair_order", side_effect=order_fn):
+                result = run_task(path, n=30, seed=100, samples=3)
+            self.assertTrue(result.correct)
+            ratios.append(result.speedup)
+        for ratio in ratios:
+            self.assertGreater(ratio, 0.90)
+            self.assertLess(ratio, 1.11)
+        self.assertLess(abs(ratios[0] - ratios[1]), 0.12)
 
 
 class OutputFreezingTests(unittest.TestCase):

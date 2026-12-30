@@ -30,23 +30,34 @@ def _relaxation_makespan(durations, edges):
     return None
 
 
-def _optimal_makespan(problem):
+def _has_strictly_better_schedule(problem, bound):
+    """Search for any feasible machine ordering with makespan strictly below bound.
+
+    Adding precedence arcs can only introduce cycles or increase earliest starts,
+    so pruning any partial ordering whose relaxation makespan is cyclic or at
+    least ``bound`` preserves exact optimality verification.
+    """
     durations, _, _, machine_operations, job_edges = _operation_data(problem)
     orders_by_machine = [tuple(itertools.permutations(ops)) for ops in machine_operations]
-    best = float("inf")
-    for machine_orders in itertools.product(*orders_by_machine):
-        edges = list(job_edges)
-        for order in machine_orders:
-            edges.extend(zip(order, order[1:]))
-        makespan = _relaxation_makespan(durations, edges)
-        if makespan is not None and makespan < best:
-            best = makespan
-    return best
+    machine_count = len(orders_by_machine)
+
+    def search(machine, edges):
+        lower = _relaxation_makespan(durations, edges)
+        if lower is None or lower >= bound:
+            return False
+        if machine == machine_count:
+            return True
+        for order in orders_by_machine[machine]:
+            if search(machine + 1, edges + list(zip(order, order[1:]))):
+                return True
+        return False
+
+    return search(0, list(job_edges))
 
 
 class Task:
     name = "job_shop_scheduling"
-    task_version = "2.1.0"
+    task_version = "2.1.1"
     display_name = TASK_CATALOG[name].display_name
     default_n = 4
     grading_cases = (3, 4)
@@ -100,7 +111,7 @@ class Task:
             intervals.sort()
             if any(left[1] > right[0] for left, right in zip(intervals, intervals[1:])):
                 return False
-        return reported == _optimal_makespan(problem)
+        return not _has_strictly_better_schedule(problem, reported)
 
 
 TASK = Task()

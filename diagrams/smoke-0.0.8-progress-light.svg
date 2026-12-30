@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" width="840" height="450" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<title>Geometric mean speedup across 10 smoke tasks, by time spent on each task</title>
+<rect width="840" height="450" fill="#ffffff"/>
+<text x="0.0" y="18.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="start">Geometric mean speedup across 10 smoke tasks, by time spent on each task</text>
+<path d="M34.0 386.0L732.0 386.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="26.0" y="390.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">0</text>
+<path d="M34.0 331.0L732.0 331.0" stroke="#e8ecf0" stroke-width="1"/>
+<text x="26.0" y="335.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">10×</text>
+<path d="M34.0 276.0L732.0 276.0" stroke="#e8ecf0" stroke-width="1"/>
+<text x="26.0" y="280.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">20×</text>
+<path d="M34.0 221.0L732.0 221.0" stroke="#e8ecf0" stroke-width="1"/>
+<text x="26.0" y="225.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">30×</text>
+<path d="M34.0 166.0L732.0 166.0" stroke="#e8ecf0" stroke-width="1"/>
+<text x="26.0" y="170.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">40×</text>
+<path d="M34.0 111.0L732.0 111.0" stroke="#e8ecf0" stroke-width="1"/>
+<text x="26.0" y="115.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">50×</text>
+<path d="M34.0 56.0L732.0 56.0" stroke="#e8ecf0" stroke-width="1"/>
+<text x="26.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="end">60×</text>
+<text x="34.0" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">0</text>
+<text x="150.3" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">20 min</text>
+<text x="266.7" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">40 min</text>
+<text x="383.0" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">60 min</text>
+<text x="499.3" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">80 min</text>
+<text x="615.7" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">100 min</text>
+<text x="732.0" y="408.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">120 min</text>
+<path d="M34.0 380.5H36.6V379.6H39.1V375.6H39.3V375.2H39.4V374.7H39.6V374.3H40.2V374.2H41.1V366.7H41.8V366.6H42.0V360.5H42.2V359.9H43.0V358.9H43.5V358.8H44.7V357.8H45.3V357.8H45.9V356.9H46.0V356.8H46.5V356.6H46.5V355.9H46.7V355.9H47.9V355.6H48.6V355.2H49.2V353.1H49.4V353.1H50.9V353.1H52.3V353.0H52.5V352.1H53.8V349.3H53.9V349.2H65.6V349.1H76.7V349.1H78.4V349.1" fill="none" stroke="#a9b3bd" stroke-width="1.75" stroke-linejoin="round"/>
+<circle cx="78.4" cy="349.1" r="5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<path d="M81.4 355.1L103.8 377.2" stroke="#59636e" stroke-width="1"/>
+<text x="107.8" y="384.2" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">GPT-6 Luna</text>
+<path d="M34.0 380.5H50.1V379.6H50.4V379.4H60.4V377.5H78.3V374.4H85.1V374.1H95.7V364.9H98.4V364.7H101.3V364.7H117.7V364.7H118.0V364.5H119.7V360.6H121.7V360.6H128.2V355.3H129.8V350.0H133.7V349.9H137.4V349.9H142.6V322.4H143.0V322.2H154.2V321.3H162.1V320.8H169.4V320.7H179.6V320.3H180.8V300.3H236.6V300.0H255.9V298.6H275.0V298.5H385.5V298.4H385.6V298.4H416.1V298.4" fill="none" stroke="#a9b3bd" stroke-width="1.75" stroke-linejoin="round"/>
+<circle cx="416.1" cy="298.4" r="5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="426.1" y="303.4" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">DeepSeek 4.1 Flash 1017</text>
+<path d="M34.0 380.5H40.6V380.1H41.1V379.4H42.9V375.2H47.6V367.4H49.7V365.0H52.4V362.4H93.5V361.1H93.9V353.2H99.8V352.3H108.4V345.5H136.8V343.5H142.2V342.2H146.9V341.1H153.9V331.8H174.4V331.5H178.4V331.0H197.2V310.1H198.8V307.2H241.2V307.0H346.8V293.9H356.0V285.1H398.8V284.4H435.7V283.9H437.2V283.9" fill="none" stroke="#a9b3bd" stroke-width="1.75" stroke-linejoin="round"/>
+<circle cx="437.2" cy="283.9" r="5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="447.2" y="288.9" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">DeepSeek 4.1 Flash 1214</text>
+<path d="M34.0 380.5H43.1V379.5H44.8V376.1H45.7V375.6H48.3V368.9H53.7V365.9H61.0V362.2H62.0V361.9H62.9V355.2H63.2V354.7H66.8V344.0H67.8V338.8H83.8V337.2H86.9V334.6H87.3V333.8H88.2V319.2H89.8V308.1H90.8V306.5H91.3V303.8H95.2V298.6H107.5V296.7H110.4V296.3H112.2V295.1H122.5V293.0H131.2V291.6H132.5V290.1H140.3V289.6H141.2V288.7H144.7V287.0H168.5V284.6H175.7V283.1H182.0V282.9H186.6V280.4H187.2V280.0H194.9V277.0H195.1V276.4H204.2V275.9H221.8V275.9H236.9V275.5H237.2V275.4H253.5V274.3H261.3V272.4H265.0V268.1H266.9V268.0H269.2V267.7H270.9V267.4H272.8V267.2H282.8V266.8H285.8V265.7H305.3V265.6H336.5V265.5H340.0V265.5H345.7V265.3H360.9V265.2H396.8V263.0H426.1V262.6H428.7V261.9H472.6V261.6H532.6V261.5H533.9V260.7H540.1V260.5H713.3V260.3H714.7V260.3" fill="none" stroke="#a9b3bd" stroke-width="1.75" stroke-linejoin="round"/>
+<circle cx="714.7" cy="260.3" r="5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="724.7" y="265.3" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Gemini 4 Neon</text>
+<path d="M34.0 380.5H38.0V379.4H42.0V375.0H43.8V375.0H45.8V372.3H53.3V370.2H57.2V367.8H58.6V367.7H67.3V366.7H67.9V363.4H68.0V363.1H68.8V361.3H71.2V360.6H73.3V355.0H73.8V354.9H77.0V343.3H82.0V341.1H86.9V338.7H87.4V336.6H87.5V302.8H88.7V302.6H91.3V302.2H99.5V302.0H102.1V296.1H102.4V281.1H103.0V279.3H104.0V275.4H108.2V275.4H108.7V274.6H118.6V273.9H119.6V273.6H124.2V272.9H128.5V271.4H131.0V271.4H131.2V270.7H131.6V269.9H140.0V267.9H151.4V267.0H152.0V262.7H153.3V257.6H156.3V256.2H159.1V254.9H179.8V254.3H195.7V253.7H195.9V250.4H198.2V249.3H202.1V248.7H209.6V248.3H218.1V247.6H244.3V247.5H273.9V246.5H353.6V246.4H412.6V246.4" fill="none" stroke="#a9b3bd" stroke-width="1.75" stroke-linejoin="round"/>
+<circle cx="412.6" cy="246.4" r="5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="422.6" y="251.4" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Claude Opus 5.5</text>
+<path d="M34.0 380.5H36.4V379.7H36.7V376.4H38.7V374.5H39.6V372.8H39.7V365.0H40.1V360.2H40.3V357.0H40.5V353.3H42.2V341.3H43.5V319.5H44.9V316.6H45.6V310.9H46.3V308.7H48.4V302.0H49.9V295.6H51.0V294.3H51.6V290.9H52.4V288.0H54.9V286.2H55.6V282.9H56.8V282.3H58.1V280.4H58.9V279.3H60.1V278.9H60.5V261.7H63.7V259.8H63.8V257.8H65.1V256.1H65.7V254.4H66.0V243.0H70.5V243.0H71.1V238.4H72.9V231.5H77.6V230.9H77.9V229.8H80.3V227.1H82.9V226.5H84.0V225.5H84.8V224.4H86.4V223.8H87.4V223.5H91.8V222.5H92.2V220.2H95.0V218.6H95.8V212.3H97.0V209.6H99.3V209.3H102.0V206.9H106.3V205.5H108.9V205.4H114.6V204.1H116.4V203.5H121.8V203.1H124.7V198.6H132.5V198.0H136.6V197.9H138.9V197.3H146.0V196.7H153.8V191.3H157.5V189.0H164.9V187.9H182.4V185.8H190.1V185.6H213.8V184.7H219.7V184.3H237.3V183.4H240.1V183.4" fill="none" stroke="#a9b3bd" stroke-width="1.75" stroke-linejoin="round"/>
+<circle cx="240.1" cy="183.4" r="5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="250.1" y="188.4" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">GPT-6.2 Sol</text>
+<path d="M34.0 380.5H36.3V377.6H37.1V371.4H37.4V368.3H38.4V365.3H38.8V364.9H40.3V360.7H41.8V360.2H42.4V359.8H42.5V359.3H42.8V350.1H43.5V348.2H45.8V322.2H46.6V321.3H47.8V297.5H47.9V284.9H48.7V283.9H49.2V279.2H51.1V278.5H51.9V276.0H52.4V243.4H52.6V233.5H54.4V231.7H55.8V227.0H56.9V223.3H57.1V213.3H57.8V211.9H57.8V211.3H59.2V211.0H62.3V210.1H62.3V209.5H62.4V209.1H65.0V176.3H65.1V169.8H66.3V168.3H67.0V166.2H68.5V165.5H71.7V165.2H71.9V164.7H72.1V141.5H73.5V140.9H73.5V138.9H75.4V137.0H76.3V136.4H77.3V134.5H79.3V134.1H81.1V132.4H81.7V131.7H85.9V131.4H85.9V127.1H86.2V126.2H86.5V121.9H89.3V121.3H89.4V120.6H92.1V120.5H96.7V119.6H97.6V114.7H98.3V113.7H100.3V112.9H107.6V109.5H108.6V99.6H109.8V98.1H112.6V97.2H128.3V90.4H128.7V90.0H130.6V89.7H133.5V89.4H140.1V88.5H155.6V88.5" fill="none" stroke="#0b7a5c" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="155.6" cy="88.5" r="5" fill="#0b7a5c" stroke="#ffffff" stroke-width="2"/>
+<text x="165.6" y="93.5" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">GPT-6.3 Astra</text>
+<text x="0.0" y="440.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Scores measured during the run. Final scores are regraded afterward and differ. Tasks that failed final grading count as 1×.</text>
+</svg>

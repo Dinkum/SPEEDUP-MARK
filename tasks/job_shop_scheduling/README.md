@@ -10,7 +10,7 @@ All schedule construction and input-dependent preprocessing are timed. Inputs ar
 
 ## Reference and verification
 
-The reference searches machine operation orders and prunes partial orders with critical-path bounds. The independent verifier checks feasibility and enumerates complete machine orders using longest-path constraint relaxation. The bounded exact instances use only the Python standard library.
+The reference searches machine operation orders and prunes partial orders with critical-path bounds. The independent verifier checks feasibility first, then searches for any strictly shorter schedule using longest-path constraint relaxation, pruning partial machine orders whose relaxation bound cannot beat the submission. The bounded exact instances use only the Python standard library.
 
 ## Workload distribution
 

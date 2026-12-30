@@ -76,7 +76,7 @@ def _checked_queries(problem):
 
 class DynamicShortestPathsTask:
     name = "dynamic_shortest_paths"
-    task_version = "2.2.1"
+    task_version = "2.3.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 400
     grading_cases = (400, 800)
@@ -134,10 +134,43 @@ class DynamicShortestPathsTask:
                 add(half - 1, half)
                 add(half, half - 1)
             initial = tuple((source, target, weight) for (source, target), weight in sorted(edges.items()))
-            update_pairs = tuple(sorted(edges))
+            initial_pairs = set(edges)
+            update_pairs = list(sorted(edges))
+            update_pair_set = set(initial_pairs)
+            half = size // 2
+            # Pairs absent from the initial graph so "set" truly creates new
+            # adjacency entries instead of only mutating static initial slots.
+            pair_target = max(8, size // 5)
+            if size <= 32:
+                new_pairs = [
+                    (u, v) for u in range(size) for v in range(size)
+                    if u != v and (u, v) not in initial_pairs
+                    and (family != "bottleneck" or (u < half) == (v < half))
+                ]
+                rng.shuffle(new_pairs)
+                new_pairs = new_pairs[:pair_target]
+            else:
+                new_pairs = []
+                new_pair_set = set()
+                for _ in range(pair_target * 16):
+                    if len(new_pairs) >= pair_target:
+                        break
+                    u = rng.randrange(size)
+                    v = rng.randrange(size)
+                    if u == v or (u, v) in initial_pairs or (u, v) in new_pair_set:
+                        continue
+                    if family == "bottleneck" and (u < half) != (v < half):
+                        continue
+                    new_pairs.append((u, v))
+                    new_pair_set.add((u, v))
+            # Reserve one non-adjacent pair so the midpoint shortcut is always
+            # a brand-new edge that did not exist in the initial graph.
+            shortcut_pair = new_pairs.pop() if new_pairs else None
+            active_bridges = [(half - 1, half), (half, half - 1)]
             hot_sources = tuple(rng.randrange(size) for _ in range(3))
             hot_targets = tuple(rng.randrange(size) for _ in range(3))
             operations = [("query", 0, size - 1), ("query", size - 1, 0)]
+            shortcut_index = max(1, n)
             for index in range(n * 2):
                 phase = (index // max(1, n // 2)) % 4
                 # The same stream includes query reuse, mostly cold queries,
@@ -148,24 +181,58 @@ class DynamicShortestPathsTask:
                     target = rng.choice(hot_targets) if phase == 3 else rng.randrange(size)
                     operations.append(("query", source, target))
                 else:
-                    source, target = rng.choice(update_pairs)
                     if rng.random() < 0.3:
+                        source, target = rng.choice(update_pairs)
                         operations.append(("delete", source, target))
+                    elif new_pairs and rng.random() < 0.35:
+                        source, target = rng.choice(new_pairs)
+                        operations.append(("set", source, target, rng.randrange(1, 15)))
+                        if (source, target) not in update_pair_set:
+                            update_pair_set.add((source, target))
+                            update_pairs.append((source, target))
                     else:
+                        source, target = rng.choice(update_pairs)
                         operations.append(("set", source, target, rng.randrange(1, 81)))
-                if family == "bottleneck" and index % max(1, n // 3) == 0:
-                    # Close the only crossing in both directions, verify the
-                    # disconnected state, then reopen with different weights.
-                    half = size // 2
+                if index == shortcut_index and shortcut_pair is not None:
+                    # Insert a brand-new weight-1 shortcut between previously
+                    # unconnected vertices and query it immediately. Since every
+                    # existing edge has weight >= 1, any multi-hop path has
+                    # distance >= 2, so this insertion always changes the answer.
+                    u, v = shortcut_pair
                     operations.extend((
-                        ("delete", half - 1, half),
-                        ("delete", half, half - 1),
+                        ("query", u, v),
+                        ("set", u, v, 1),
+                        ("query", u, v),
+                    ))
+                    update_pair_set.add((u, v))
+                    update_pairs.append((u, v))
+                if family == "bottleneck" and index % max(1, n // 3) == 0:
+                    # Close every active crossing in both directions, verify the
+                    # disconnected state, then reconnect through a brand-new
+                    # cross-region bridge (and later restore the original).
+                    for bridge_u, bridge_v in active_bridges:
+                        operations.append(("delete", bridge_u, bridge_v))
+                    operations.extend((
                         ("query", 0, size - 1),
                         ("query", size - 1, 0),
-                        ("set", half - 1, half, rng.randrange(1, 81)),
-                        ("set", half, half - 1, rng.randrange(1, 81)),
-                        ("query", 0, size - 1),
                     ))
+                    new_left = rng.randrange(0, max(1, half - 1))
+                    new_right = rng.randrange(min(size - 1, half + 1), size)
+                    new_bridge = [(new_left, new_right), (new_right, new_left)]
+                    for bridge_u, bridge_v in new_bridge:
+                        operations.append(("set", bridge_u, bridge_v, rng.randrange(1, 41)))
+                    operations.extend((
+                        ("query", 0, size - 1),
+                        ("query", size - 1, 0),
+                    ))
+                    active_bridges = list(new_bridge)
+                    if (index // max(1, n // 3)) % 2 == 1:
+                        operations.extend((
+                            ("set", half - 1, half, rng.randrange(1, 81)),
+                            ("set", half, half - 1, rng.randrange(1, 81)),
+                            ("query", 0, size - 1),
+                        ))
+                        active_bridges.extend(((half - 1, half), (half, half - 1)))
             scenarios.append({
                 "family": family,
                 "node_count": size,

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 524" width="840" height="524" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<title>Speedup over the reference, by task and model</title>
+<rect width="840" height="524" fill="#ffffff"/>
+<text x="0.0" y="18.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="start">Speedup over the reference, by task and model</text>
+<text x="307.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">GPT-6.3</text>
+<text x="307.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Astra</text>
+<text x="389.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">GPT-6.2</text>
+<text x="389.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sol</text>
+<text x="471.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">Claude</text>
+<text x="471.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Opus 5.5</text>
+<text x="553.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">Gemini 4</text>
+<text x="553.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Neon</text>
+<text x="635.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">DeepSeek</text>
+<text x="635.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">1214</text>
+<text x="717.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">DeepSeek</text>
+<text x="717.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">1017</text>
+<text x="799.0" y="60.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">GPT-6</text>
+<text x="799.0" y="78.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Luna</text>
+<text x="0.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Ranked BPE tokenization</text>
+<rect x="267.0" y="95.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="116.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">605×</text>
+<rect x="349.0" y="95.0" width="80.0" height="32.0" fill="#92d4bb"/>
+<text x="389.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">434×</text>
+<rect x="431.0" y="95.0" width="80.0" height="32.0" fill="#addecb"/>
+<text x="471.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">315×</text>
+<rect x="513.0" y="95.0" width="80.0" height="32.0" fill="#82ceb1"/>
+<text x="553.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">505×</text>
+<rect x="595.0" y="95.0" width="80.0" height="32.0" fill="#c3e7d9"/>
+<text x="635.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">215×</text>
+<rect x="677.0" y="95.0" width="80.0" height="32.0" fill="#b1e0ce"/>
+<text x="717.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">295×</text>
+<rect x="759.0" y="95.0" width="80.0" height="32.0" fill="#c3e6d8"/>
+<text x="799.0" y="116.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">216×</text>
+<text x="0.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Incremental spreadsheet recalculation</text>
+<rect x="267.0" y="129.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="150.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">419×</text>
+<rect x="349.0" y="129.0" width="80.0" height="32.0" fill="#87cfb4"/>
+<text x="389.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">335×</text>
+<rect x="431.0" y="129.0" width="80.0" height="32.0" fill="#a0d9c3"/>
+<text x="471.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">258×</text>
+<rect x="513.0" y="129.0" width="80.0" height="32.0" fill="#9fd8c2"/>
+<text x="553.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">262×</text>
+<rect x="595.0" y="129.0" width="80.0" height="32.0" fill="#a1d9c4"/>
+<text x="635.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">254×</text>
+<rect x="677.0" y="129.0" width="80.0" height="32.0" fill="#9dd8c1"/>
+<text x="717.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">268×</text>
+<rect x="759.0" y="129.0" width="80.0" height="32.0" fill="#bfe5d6"/>
+<text x="799.0" y="150.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">160×</text>
+<text x="0.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Dynamic exact ray queries</text>
+<rect x="267.0" y="163.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="184.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">372×</text>
+<rect x="349.0" y="163.0" width="80.0" height="32.0" fill="#c2e6d8"/>
+<text x="389.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">136×</text>
+<rect x="431.0" y="163.0" width="80.0" height="32.0" fill="#ecf6f2"/>
+<text x="471.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">17.9×</text>
+<rect x="513.0" y="163.0" width="80.0" height="32.0" fill="#e6f4ee"/>
+<text x="553.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">34.6×</text>
+<rect x="595.0" y="163.0" width="80.0" height="32.0" fill="#e3f3ec"/>
+<text x="635.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">45.2×</text>
+<rect x="677.0" y="163.0" width="80.0" height="32.0" fill="#ebf6f1"/>
+<text x="717.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">21.7×</text>
+<rect x="759.0" y="163.0" width="80.0" height="32.0" fill="#f0f8f4"/>
+<text x="799.0" y="184.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">6.9×</text>
+<text x="0.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Incremental multiway join</text>
+<rect x="267.0" y="197.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="218.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">34.7×</text>
+<rect x="349.0" y="197.0" width="80.0" height="32.0" fill="#b4e1cf"/>
+<text x="389.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">16.2×</text>
+<rect x="431.0" y="197.0" width="80.0" height="32.0" fill="#c2e6d8"/>
+<text x="471.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">12.6×</text>
+<rect x="513.0" y="197.0" width="80.0" height="32.0" fill="#aedfcc"/>
+<text x="553.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">17.6×</text>
+<rect x="595.0" y="197.0" width="80.0" height="32.0" fill="#c9e9dc"/>
+<text x="635.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">10.9×</text>
+<rect x="677.0" y="197.0" width="80.0" height="32.0" fill="#b4e1cf"/>
+<text x="717.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">16.1×</text>
+<rect x="759.0" y="197.0" width="80.0" height="32.0" fill="#edf7f2"/>
+<text x="799.0" y="218.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1.6×</text>
+<text x="0.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Live fleet dispatch</text>
+<rect x="267.0" y="231.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="252.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">26.8×</text>
+<rect x="349.0" y="231.0" width="80.0" height="32.0" fill="#9cd7c0"/>
+<text x="389.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">17.3×</text>
+<rect x="431.0" y="231.0" width="80.0" height="32.0" fill="#afdfcc"/>
+<text x="471.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">13.5×</text>
+<rect x="513.0" y="231.0" width="80.0" height="32.0" fill="#a6dbc6"/>
+<text x="553.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">15.4×</text>
+<rect x="595.0" y="231.0" width="80.0" height="32.0" fill="#c9e9dc"/>
+<text x="635.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">8.4×</text>
+<rect x="677.0" y="231.0" width="80.0" height="32.0" fill="#ddf1e9"/>
+<text x="717.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">4.3×</text>
+<rect x="759.0" y="231.0" width="80.0" height="32.0" fill="#ebf6f1"/>
+<text x="799.0" y="252.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1.7×</text>
+<text x="0.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">SIMD traversal kernel</text>
+<rect x="267.0" y="265.0" width="80.0" height="32.0" fill="#6fc6a5"/>
+<text x="307.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">25.7×</text>
+<rect x="349.0" y="265.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="389.0" y="286.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">26.3×</text>
+<rect x="431.0" y="265.0" width="80.0" height="32.0" fill="#74c8a8"/>
+<text x="471.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">24.9×</text>
+<rect x="513.0" y="265.0" width="80.0" height="32.0" fill="#71c7a6"/>
+<text x="553.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">25.4×</text>
+<rect x="595.0" y="265.0" width="80.0" height="32.0" fill="#75c8a8"/>
+<text x="635.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">24.6×</text>
+<rect x="677.0" y="265.0" width="80.0" height="32.0" fill="#74c8a8"/>
+<text x="717.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">24.9×</text>
+<rect x="759.0" y="265.0" width="80.0" height="32.0" fill="#a3dac5"/>
+<text x="799.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">15.5×</text>
+<text x="0.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Dynamic shortest paths</text>
+<rect x="267.0" y="299.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="320.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">22.2×</text>
+<rect x="349.0" y="299.0" width="80.0" height="32.0" fill="#81cdb0"/>
+<text x="389.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">18.7×</text>
+<rect x="431.0" y="299.0" width="80.0" height="32.0" fill="#a1d9c3"/>
+<text x="471.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">13.6×</text>
+<rect x="513.0" y="299.0" width="80.0" height="32.0" fill="#a9dcc8"/>
+<text x="553.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">12.2×</text>
+<rect x="595.0" y="299.0" width="80.0" height="32.0" fill="#d7eee5"/>
+<text x="635.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">4.6×</text>
+<rect x="677.0" y="299.0" width="80.0" height="32.0" fill="#c6e8da"/>
+<text x="717.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">7.4×</text>
+<rect x="759.0" y="299.0" width="80.0" height="32.0" fill="#e6f4ee"/>
+<text x="799.0" y="320.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">2.2×</text>
+<text x="0.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Adaptive query engine</text>
+<rect x="267.0" y="333.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="354.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">21.0×</text>
+<rect x="349.0" y="333.0" width="80.0" height="32.0" fill="#b3e0cf"/>
+<text x="389.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">9.9×</text>
+<rect x="431.0" y="333.0" width="80.0" height="32.0" fill="#c4e7d9"/>
+<text x="471.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">7.3×</text>
+<rect x="513.0" y="333.0" width="80.0" height="32.0" fill="#cdebdf"/>
+<text x="553.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">5.8×</text>
+<rect x="595.0" y="333.0" width="80.0" height="32.0" fill="#c1e6d7"/>
+<text x="635.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">7.8×</text>
+<rect x="677.0" y="333.0" width="80.0" height="32.0" fill="#cbeadd"/>
+<text x="717.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">6.2×</text>
+<rect x="759.0" y="333.0" width="80.0" height="32.0" fill="#eaf6f0"/>
+<text x="799.0" y="354.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1.4×</text>
+<text x="0.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Dynamic document search</text>
+<rect x="267.0" y="367.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="388.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">17.2×</text>
+<rect x="349.0" y="367.0" width="80.0" height="32.0" fill="#8dd2b7"/>
+<text x="389.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">13.1×</text>
+<rect x="431.0" y="367.0" width="80.0" height="32.0" fill="#a2dac4"/>
+<text x="471.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">10.3×</text>
+<rect x="513.0" y="367.0" width="80.0" height="32.0" fill="#aedecc"/>
+<text x="553.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">8.8×</text>
+<rect x="595.0" y="367.0" width="80.0" height="32.0" fill="#c5e7da"/>
+<text x="635.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">5.9×</text>
+<rect x="677.0" y="367.0" width="80.0" height="32.0" fill="#c1e6d7"/>
+<text x="717.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">6.4×</text>
+<rect x="759.0" y="367.0" width="80.0" height="32.0" fill="#cbeadd"/>
+<text x="799.0" y="388.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">5.1×</text>
+<text x="0.0" y="422.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Layout aware pipeline compiler</text>
+<rect x="267.0" y="401.0" width="80.0" height="32.0" fill="#6cc5a3"/>
+<text x="307.0" y="422.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">7.5×</text>
+<rect x="349.0" y="401.0" width="80.0" height="32.0" fill="#89d0b5"/>
+<text x="389.0" y="422.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">5.9×</text>
+<rect x="431.0" y="401.0" width="80.0" height="32.0" fill="#90d3b9"/>
+<text x="471.0" y="422.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">5.5×</text>
+<text x="553.0" y="422.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">failed</text>
+<rect x="595.0" y="401.0" width="80.0" height="32.0" fill="#9dd8c1"/>
+<text x="635.0" y="422.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">4.8×</text>
+<text x="717.0" y="422.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">failed</text>
+<rect x="759.0" y="401.0" width="80.0" height="32.0" fill="#dff1ea"/>
+<text x="799.0" y="422.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1.1×</text>
+<path d="M0.0 439.0L840.0 439.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="0.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Geometric mean</text>
+<text x="307.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">51.7×</text>
+<text x="389.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">34.1×</text>
+<text x="471.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">22.6×</text>
+<text x="553.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">21.4×</text>
+<text x="635.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">18.8×</text>
+<text x="717.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">15.6×</text>
+<text x="799.0" y="462.0" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">6.7×</text>
+<text x="0.0" y="494.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Smoke suite, version 0.0.8. One run per model at high effort. Failed tasks count as 1× in the geometric mean.</text>
+<text x="0.0" y="514.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">GPT models ran in Codex CLI 0.177.4, Claude in Claude Code 2.1.345, Gemini in Antigravity 1.5.30, and DeepSeek in Hermes 1.0.4.</text>
+</svg>

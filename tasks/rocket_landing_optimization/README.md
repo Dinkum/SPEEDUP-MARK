@@ -18,7 +18,7 @@ The reference is CVXPY with Clarabel. Upstream uses the same model. Any optimal 
 
 ## Workload distribution
 
-- **Size:** n is trajectory step count (minimum 4).
+- **Size:** n is trajectory step count (minimum 4). Each graded sample sums 4 independent problems of one family.
 - **Selection:** seed % 3 selects short, offset, or near_limit.
 - **Randomized:** Draw nominal altitude 5–8 for short, 8–12 otherwise; horizontal coordinates -1.5..1.5 for short, -4..4 otherwise. Perturb each component of a constant acceleration by up to 15%, center the perturbations, and integrate backward from rest at the origin. Initial position/velocity therefore vary and have an explicit feasible witness. The thrust bound is peak witness force times a random margin 1.02–1.12 for near_limit or 1.4–2.0 otherwise.
 - **Fixed structure:** Mass and gravity are 1; step is 0.5. Positive vertical acceleration in the witness guarantees nonnegative altitude. Near_limit means close to this witness's peak force, not a certified minimum feasible thrust limit. The witness is not included in the input; the solver still minimizes fuel.

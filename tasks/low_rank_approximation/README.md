@@ -20,7 +20,7 @@ The reference is a Halko-Martinsson-Tropp range finder with NumPy QR and SVD on 
 
 ## Workload distribution
 
-- **Size:** n is row count; the matrix has n+5 columns. Managed cases use 384 and 768 rows.
+- **Size:** n is row count; the matrix has n+5 columns. Managed cases use 384 and 768 rows; each graded sample sums 6 independent problems of one family.
 - **Selection:** seed % 3 selects rapid, slow, or clustered singular spectra.
 - **Randomized:** Left/right orthogonal factors obtained from QR decompositions of Gaussian matrices.
 - **Fixed structure:** Spectra, target rank 6, quality multiplier 1.05, and family power-iteration counts 1/4/3 are fixed. The reference algorithm's internal RNG seed 0 controls its sketch, not benchmark input selection.

@@ -111,7 +111,9 @@ class WorkloadDepthTests(unittest.TestCase):
             for rank, pair in enumerate(problem['merges']):
                 self.assertTrue(all(0 <= token < 256 + rank for token in pair))
             tokens = list(problem['data'])
-            ranks = {pair: rank for rank, pair in enumerate(problem['merges'])}
+            ranks = {}
+            for rank, pair in enumerate(problem['merges']):
+                ranks.setdefault(pair, rank)
             while True:
                 matches = [(ranks[pair], i) for i in range(len(tokens) - 1)
                            if (pair := tuple(tokens[i:i + 2])) in ranks]
@@ -140,6 +142,42 @@ class WorkloadDepthTests(unittest.TestCase):
         self.assertEqual(depths[0], 1)
         self.assertGreater(depths[1], 5)
         self.assertGreater(depths[2], 1)
+
+    def test_bpe_generated_duplicates_reject_last_rank_and_cascade(self):
+        benchmark = task('ranked_bpe_tokenization')
+
+        def last_rank_solve(problem):
+            tokens = list(problem['data'])
+            ranks = {pair: rank for rank, pair in enumerate(problem['merges'])}
+            while len(tokens) > 1:
+                matches = [(ranks[pair], i) for i in range(len(tokens) - 1)
+                           if (pair := tuple(tokens[i:i + 2])) in ranks]
+                if not matches:
+                    break
+                rank, _ = min(matches)
+                pair = problem['merges'][rank]
+                merged = 256 + rank
+                out, i = [], 0
+                while i < len(tokens):
+                    if i + 1 < len(tokens) and (tokens[i], tokens[i + 1]) == pair:
+                        out.append(merged)
+                        i += 2
+                    else:
+                        out.append(tokens[i])
+                        i += 1
+                tokens = out
+            return tuple(tokens)
+
+        for seed in range(6):
+            problem = benchmark.generate_problem(220, seed)
+            self.assertLess(len(set(problem['merges'])), len(problem['merges']))
+            expected = benchmark.solve(problem)
+            wrong = last_rank_solve(problem)
+            self.assertNotEqual(wrong, expected)
+            self.assertFalse(benchmark.is_solution(problem, wrong))
+            if seed % 3 in (1, 2):
+                # Emitting the later duplicate's token ID breaks later merges.
+                self.assertNotEqual(len(wrong), len(expected))
 
     def test_search_phases_lengths_and_independent_text_scoring(self):
         benchmark = task('dynamic_document_search')

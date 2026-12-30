@@ -11,13 +11,14 @@ Run ``python3 -m tests.test_reference_floor`` to print the measured table when
 sizing a task.
 """
 
-import copy
+import importlib.util
 import math
 import re
 import time
 import unittest
 
-from speedupmark.harness import discover_tasks, load_task
+from speedupmark.dependencies import declared_dependencies
+from speedupmark.harness import _copy_problem, discover_tasks, load_task
 from speedupmark.task import family_period, freeze_output, grading_cases, timing_batch
 
 
@@ -26,19 +27,15 @@ from speedupmark.task import family_period, freeze_output, grading_cases, timing
 # measurement, so a lower bound is not flaky.
 FLOOR_MS = 5.0
 
-# These need the pinned numerical environment and have not been sized against
-# the floor. Remove a name once its families are measured there.
-UNMEASURED = frozenset({
-    "delaunay", "earth_movers_distance", "group_lasso", "low_rank_approximation",
-    "ode_stiff_robertson", "pde_burgers1d", "rbf_interpolation", "robust_kalman_filter",
-    "rocket_landing_optimization", "sinkhorn", "smallest_eigenvalues_sparse_spd",
-    "spectral_radius_matrix_completion",
-})
+
+def _dependencies_available(task_dir):
+    return all(importlib.util.find_spec(name) is not None
+               for name in declared_dependencies(task_dir / "task_spec.py"))
 
 
 def wall_clock_tasks():
     for path in discover_tasks():
-        if path.name in UNMEASURED:
+        if not _dependencies_available(path):
             continue
         task = load_task(path, with_candidate=False)
         if not hasattr(task, "evaluate_solution") and not hasattr(task, "evaluate_pair"):
@@ -46,10 +43,13 @@ def wall_clock_tasks():
 
 
 def reference_ms(task, size, residue):
-    """Summed reference time of the batch the harness would form for one family."""
+    """Summed warmed reference time of the batch the harness forms for one family."""
     period, total = family_period(task), 0.0
-    for member in range(timing_batch(task)):
-        problem = copy.deepcopy(task.generate_problem(size, residue + member * period))
+    batch = timing_batch(task)
+    # Warm once on a separate seed so cold-start library setup cannot mask a low floor.
+    freeze_output(task.solve(_copy_problem(task.generate_problem(size, residue + batch * period))))
+    for member in range(batch):
+        problem = _copy_problem(task.generate_problem(size, residue + member * period))
         start = time.perf_counter_ns()
         freeze_output(task.solve(problem))
         total += (time.perf_counter_ns() - start) / 1_000_000

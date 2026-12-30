@@ -32,11 +32,12 @@ def _family(seed):
 
 class SparseLowestEigenvalues:
     name = "smallest_eigenvalues_sparse_spd"
-    task_version = "2.1.0"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 512
     grading_cases = (512, 1536)
     family_period = 3
+    timing_batch = 5
 
     def workload_family(self, n, random_seed=0):
         return _family(random_seed)
@@ -59,13 +60,11 @@ class SparseLowestEigenvalues:
             matrix = (matrix + matrix.T) * 0.5 + sparse.eye(n, format="csr")
         elif family == "clustered":
             spectrum = numpy.concatenate([
-                numpy.full(5, 0.4),
-                numpy.linspace(4.0, 8.0, n - 5),
+                numpy.full(5, 1.0),
+                numpy.linspace(1.15, 8.0, n - 5),
             ])
-            signs = rng.choice((-1.0, 1.0), size=n)
-            basis = sparse.diags(signs, format="csr")
-            # A similar orthogonal conjugation would be dense. A diagonally
-            # dominant perturbation keeps five clustered small eigenvalues.
+            # A diagonally dominant perturbation keeps five clustered small
+            # eigenvalues with a narrow spectral gap above them.
             noise = sparse.random(n, n, density=2 / n, format="csr", random_state=rng, data_rvs=rng.standard_normal)
             noise = (noise + noise.T) * 0.02
             matrix = sparse.diags(spectrum, format="csr") + noise + 0.05 * sparse.eye(n, format="csr")

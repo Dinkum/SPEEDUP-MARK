@@ -8,7 +8,9 @@ import ast
 import builtins
 import importlib
 import importlib.util
+import json
 import pathlib
+import subprocess
 import sys
 
 from speedupmark.task import read_task_metadata
@@ -125,3 +127,47 @@ def grading_command(arguments, root):
                  "runpy.run_module('speedupmark', run_name='__main__')")
     return [sys.executable, "-I", "-B", "-c", bootstrap, str(pathlib.Path(root).resolve()),
             *map(str, arguments)]
+
+
+def validate_grading_dependencies(task_dirs) -> None:
+    """Verify every selected task's declared packages exist in isolated grading Python.
+
+    Checks all required packages in one isolated ``-I -B`` probe so missing
+    optional extras fail before any workspace is created or agent is launched.
+    """
+    required_by_package: dict[str, list[str]] = {}
+    for task_dir in task_dirs:
+        path = pathlib.Path(task_dir)
+        spec = path / "task_spec.py"
+        if not spec.is_file():
+            continue
+        for package in declared_dependencies(spec):
+            required_by_package.setdefault(package, []).append(path.name)
+    if not required_by_package:
+        return
+    packages = sorted(required_by_package)
+    probe = (
+        "import importlib.util, json, sys; "
+        "print(json.dumps([name for name in sys.argv[1:] "
+        "if importlib.util.find_spec(name) is None]))"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", probe, *packages],
+        capture_output=True, text=True, check=False,
+    )
+    if completed.returncode != 0:
+        detail = completed.stderr.strip() or completed.stdout.strip()
+        raise GradingEnvironmentError(
+            f"environment_error: failed to inspect grading environment: {detail}"
+        )
+    missing = json.loads(completed.stdout)
+    if not missing:
+        return
+    lines = [
+        f"  {package}: {', '.join(required_by_package[package])}"
+        for package in missing
+    ]
+    raise GradingEnvironmentError(
+        "environment_error: missing required packages in the grading environment:\n"
+        + "\n".join(lines)
+    )

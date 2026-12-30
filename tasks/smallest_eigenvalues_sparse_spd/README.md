@@ -16,7 +16,7 @@ The reference is `scipy.sparse.linalg.eigsh(..., which="SA")`, with a determinis
 
 ## Workload distribution
 
-- **Size:** n is square matrix dimension; managed cases use 512 and 1536, requesting five eigenvalues.
+- **Size:** n is square matrix dimension; managed cases use 512 and 1536, requesting five eigenvalues. Each graded sample sums 5 independent problems of one family.
 - **Selection:** seed % 3 selects banded, clustered, or ill_conditioned.
 - **Randomized:** Banded entries or sparse perturbations of the prescribed spectrum. The ill-conditioned family uses a Gershgorin lower bound to choose a positive-definite shift without a dense generator solve.
 - **Fixed structure:** Clustered has five eigenvalues near 0.4 and the rest 4–8 before perturbation; ill_conditioned spans 1e-3..1e2. Family formulas define sparsity and conditioning.

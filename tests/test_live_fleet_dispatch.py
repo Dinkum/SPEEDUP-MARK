@@ -205,6 +205,48 @@ class LiveFleetDispatchTests(unittest.TestCase):
         self.assertNotEqual(full_costs, capped_costs,
                             "Generated tours must benefit from capacity four")
 
+    def test_generated_streams_exercise_cutoffs_ties_and_new_roads(self):
+        import tasks.live_fleet_dispatch.reference as reference
+
+        def solve_ignoring_cutoffs(case):
+            answers = []
+            for scenario in case["scenarios"]:
+                forward = [{} for _ in range(scenario["node_count"])]
+                for start, end, travel_time, energy in scenario["edges"]:
+                    forward[start][end] = (end, travel_time, energy)
+                rounds, events = [], {}
+                for sequence, op in enumerate(scenario["operations"]):
+                    kind = op[0]
+                    if kind == "set":
+                        _, start, end, travel_time, energy = op
+                        forward[start][end] = (end, travel_time, energy)
+                    elif kind == "delete":
+                        forward[op[1]].pop(op[2], None)
+                    elif kind == "telemetry":
+                        _, vid, ts, loc, cap, sk, bat = op
+                        events.setdefault(vid, []).append((ts, sequence, loc, cap, sk, bat))
+                    else:
+                        _, _, vids, jobs = op
+                        vehicles = tuple(
+                            max(events[vid], key=lambda item: item[:2])[2:]
+                            for vid in vids if vid in events
+                        )
+                        rounds.append(reference._reference_dispatch(forward, vehicles, jobs))
+                answers.append(tuple(rounds))
+            return tuple(answers)
+
+        for seed in range(4):
+            case = self.task.generate_problem(20, seed)
+            good = self.task.solve(case)
+            self.assertTrue(self.task.is_solution(case, good))
+            self.assertNotEqual(solve_ignoring_cutoffs(case), good)
+            for scenario in case["scenarios"]:
+                cutoffs = [op[1] for op in scenario["operations"] if op[0] == "dispatch"]
+                self.assertTrue(any(b < a for a, b in zip(cutoffs, cutoffs[1:])))
+                initial = {(u, v) for u, v, _, _ in scenario["edges"]}
+                self.assertTrue(any(op[0] == "set" and (op[1], op[2]) not in initial
+                                    for op in scenario["operations"]))
+
 
 if __name__ == "__main__":
     unittest.main()

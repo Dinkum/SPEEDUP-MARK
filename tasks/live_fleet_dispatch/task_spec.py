@@ -156,7 +156,7 @@ def _checked_trace(problem):
 
 class LiveFleetDispatchTask:
     name = "live_fleet_dispatch"
-    task_version = "2.1.1"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 60
     grading_cases = (60, 96)
@@ -228,33 +228,110 @@ class LiveFleetDispatchTask:
             # retain the resource-constrained path problem. Every job remains
             # a separate service choice even when two share a road vertex.
             stops = rng.sample(range(size), min(size, job_count))
+            # Candidate pairs absent from the initial network, biased toward
+            # depots and job stops so inserted shortcuts matter to tours.
+            waypoints = tuple(dict.fromkeys((*depots, *stops)))
+            new_road_pairs = [
+                (start, end)
+                for start in waypoints for end in waypoints
+                if start != end and (start, end) not in edges
+                and (family != "bottleneck" or (start < size // 2) == (end < size // 2))
+            ]
+            rng.shuffle(new_road_pairs)
+            new_road_pairs = new_road_pairs[:max(8, size // 4)]
             capacities = tuple(3 + identifier % 2 for identifier in range(vehicle_count))
             jobs = [(rng.choice(stops), rng.choice((1, 2, 4)),
                      rng.randrange(25, 91)) for _ in range(job_count)]
             operations = []
             for identifier in range(vehicle_count):
-                operations.append(("telemetry", identifier, 0, rng.choice(depots),
+                # Delay the last vehicle's first report so early cutoffs exercise
+                # vehicles without any qualifying telemetry yet.
+                first_time = 15 if identifier == vehicle_count - 1 else 0
+                operations.append(("telemetry", identifier, first_time, rng.choice(depots),
                                    capacities[identifier], rng.choice((3, 5, 6, 7)),
                                    rng.randrange(30, 45)))
             round_count = 8 if size <= 64 else 10
+            historical_rounds = set(rng.sample(range(2, round_count), 2))
+            tie_round = rng.randrange(1, round_count)
+            seen_times = {identifier: [15 if identifier == vehicle_count - 1 else 0]
+                          for identifier in range(vehicle_count)}
             for round_index in range(round_count):
                 phase = 3 * round_index // round_count
-                cutoff = 10 * (round_index + 1)
+                clock = 10 * (round_index + 1)
+                if round_index in historical_rounds:
+                    cutoff = max(5, clock - rng.choice((15, 25)))
+                else:
+                    cutoff = clock
                 for _ in range(1 if phase == 0 else 2):
                     identifier = rng.randrange(vehicle_count)
+                    timestamp = max(0, cutoff - rng.choice((0, 5, 15, 25)))
+                    seen_times[identifier].append(timestamp)
                     operations.append((
-                        "telemetry", identifier,
-                        max(0, cutoff - rng.choice((0, 5, 15, 25))),
+                        "telemetry", identifier, timestamp,
                         rng.choice(depots) if rng.random() < 0.8 else rng.randrange(size),
                         capacities[identifier], rng.choice((3, 5, 6, 7)),
                         rng.randrange(30, 45),
                     ))
+                # Emit reports past the active cutoff with sharply different
+                # battery/skill state so ignoring cutoffs alters optimal cost
+                # without permanently disabling vehicles during normal rounds.
+                if round_index == 0:
+                    future_id = rng.randrange(vehicle_count - 1)
+                    future_time = 10 * round_count + rng.randrange(5, 25)
+                    operations.append((
+                        "telemetry", future_id, future_time,
+                        rng.choice(depots),
+                        capacities[future_id], 0, 0,
+                    ))
+                elif round_index in historical_rounds:
+                    future_id = rng.randrange(vehicle_count - 1)
+                    future_time = cutoff + rng.choice((5, 10))
+                    operations.append((
+                        "telemetry", future_id, future_time,
+                        rng.choice(depots),
+                        capacities[future_id], 0, 0,
+                    ))
+                    # A normal report at the round clock keeps later forward
+                    # cutoffs active while this historical cutoff excludes both.
+                    seen_times[future_id].append(clock)
+                    operations.append((
+                        "telemetry", future_id, clock,
+                        rng.choice(depots),
+                        capacities[future_id], rng.choice((3, 5, 6, 7)),
+                        rng.randrange(30, 45),
+                    ))
+                # Equal-timestamp replacement: later arrival must win.
+                if round_index == tie_round:
+                    tie_id = rng.randrange(vehicle_count - 1)
+                    qualifying = [t for t in seen_times[tie_id] if t <= cutoff]
+                    tie_time = max(qualifying) if qualifying else cutoff
+                    seen_times[tie_id].append(tie_time)
+                    operations.append((
+                        "telemetry", tie_id, tie_time,
+                        rng.choice(depots),
+                        capacities[tie_id], 0, 0,
+                    ))
+                    operations.append((
+                        "telemetry", tie_id, tie_time,
+                        rng.choice(stops),
+                        capacities[tie_id], 7, 44,
+                    ))
                 if phase == 1:
-                    start, end = rng.choice(road_pairs)
-                    operations.append(("set", start, end, rng.randrange(1, 10),
-                                       rng.randrange(1, 7)))
+                    if new_road_pairs and rng.random() < 0.4:
+                        start, end = rng.choice(new_road_pairs)
+                        operations.append(("set", start, end, rng.randrange(1, 4),
+                                           rng.randrange(1, 4)))
+                    else:
+                        start, end = rng.choice(road_pairs)
+                        operations.append(("set", start, end, rng.randrange(1, 10),
+                                           rng.randrange(1, 7)))
                 elif phase == 2:
                     for _ in range(max(2, size // 24)):
+                        if new_road_pairs and rng.random() < 0.25:
+                            start, end = rng.choice(new_road_pairs)
+                            operations.append(("set", start, end, rng.randrange(1, 5),
+                                               rng.randrange(1, 5)))
+                            continue
                         start, end = rng.choice(road_pairs)
                         if rng.random() < 0.2:
                             operations.append(("delete", start, end))

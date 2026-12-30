@@ -43,11 +43,12 @@ def _gibbs_residual(plan, cost, reg):
 
 class SinkhornTask:
     name = "sinkhorn"
-    task_version = "2.1.0"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 128
     grading_cases = (128, 384)
     family_period = 3
+    timing_batch = 4
 
     def workload_family(self, n, random_seed=0):
         return _family(random_seed)

@@ -70,11 +70,12 @@ def _transport_dual_bound(source, target, cost):
 
 class EarthMoversDistance:
     name = "earth_movers_distance"
-    task_version = "2.1.0"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 48
     grading_cases = (48, 90)
     family_period = 3
+    timing_batch = 5
 
     def workload_family(self, n, random_seed=0):
         return _family(random_seed)

@@ -37,11 +37,12 @@ def _tail(matrix, rank):
 
 class RandomizedSVD:
     name = "low_rank_approximation"
-    task_version = "2.1.0"
+    task_version = "2.2.0"
     display_name = TASK_CATALOG[name].display_name
     default_n = 384
     grading_cases = (384, 768)
     family_period = 3
+    timing_batch = 6
 
     def workload_family(self, n, random_seed=0):
         return _family(random_seed)
